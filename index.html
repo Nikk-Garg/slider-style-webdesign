@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Slider Style Ui Design</title>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+		/>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				user-select: none;
+				overflow: hidden;
+			}
+
+			header {
+				position: absolute; 
+				top: 0;
+				left: 0;
+				width: 100%;
+				z-index: 10;
+				background: white; 
+				box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.2);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 16px;
+				border-bottom-left-radius: 20px;
+				border-bottom-right-radius: 20px;
+			}
+
+			img {
+				width: 200px;
+				margin-top: 10px;
+			}
+			ul {
+				display: flex;
+				justify-content: center;
+				gap: 30px;
+			}
+
+			li {
+				list-style-type: none;
+				cursor: pointer;
+			}
+
+			a {
+				text-decoration: none;
+				color: black;
+			}
+
+			a:hover {
+				color: blueviolet;
+			}
+
+			.icons i {
+				margin-right: 20px;
+				font-size: 1.5rem;
+				cursor: pointer;
+			}
+
+			.container {
+				padding: 50px;
+				position: relative;
+				margin-top: 90px;
+			}
+
+			.white {
+				background: #ebdeac;
+				z-index: 1;
+			}
+
+			.purple {
+				background-color: rgb(246, 213, 251);
+				z-index: 2;
+				clip-path: inset(0 0 0 52%); /* left side visible initially */
+			}
+
+			.page {
+				position: absolute;
+				top: 0; 
+				left: 0;
+				width: 100%;
+				height: 100vh; 
+			}
+			.content {
+				padding: 50px;
+			}
+
+			.text {
+				text-align: end;
+			}
+
+			.content p {
+				color: rgb(165, 135, 2);
+				margin-bottom: 14px;
+			}
+
+			h1 {
+				font-size: 3.5rem;
+			}
+
+			.para {
+				font-size: 1.15rem;
+				margin-top: 10px;
+				color: rgb(78, 77, 77) !important;
+			}
+
+			button {
+				border-radius: 30px;
+				border: none;
+				background: #4b0a73;
+				color: whitesmoke;
+				text-align: center;
+				padding: 20px;
+				font-size: 1.12rem;
+				cursor: pointer;
+			}
+
+			button:hover {
+				box-shadow: 0px 2px 20px rgb(39, 38, 38);
+			}
+
+			.images img {
+				position: absolute;
+				animation: fall 4s linear infinite;
+			}
+
+			@keyframes fall {
+				0% {
+					transform: translateY(-100px);
+					opacity: 1;
+				}
+				100% {
+					transform: translateY(100vh);
+					opacity: 0;
+				}
+			}
+
+			.wheat_one {
+				height: 120px;
+				width: 150px;
+				top: 36%;
+				left: 92%;
+			}
+
+			.wheat_two {
+				height: 150px;
+				width: 150px;
+				top: 1%;
+				left: 50%;
+				rotate: 20deg;
+			}
+
+			.wheat_three {
+				height: 100px;
+				width: 100px;
+				top: 65%;
+				left: 2%;
+			}
+
+			.bread {
+				height: 180px;
+				width: 220px;
+				top: 0;
+				left: 80%;
+			}
+
+			.wheat {
+				height: 150px;
+				width: 110px;
+				top: 48%;
+				left: 14%;
+				rotate: 20deg;
+			}
+
+			.wheat-crop {
+				height: 150px;
+				width: 110px;
+				top: 54%;
+				left: 82%;
+				rotate: 20deg;
+			}
+
+			.wheatseed {
+				height: 60px;
+				width: 50px;
+				top: 0.5%;
+				left: 10%;
+				rotate: 20deg;
+			}
+
+			.bigbread img {
+				height: 95vh;
+				width: 54%;
+				margin-left: 22%;
+			}
+
+			.bigcake img {
+				height: 95vh;
+				width: 48%;
+				margin-left: 26%;
+			}
+
+			.bigbread img,
+			.bigcake img {
+				margin-top: -16%;
+			}
+
+			.berryCake-one{
+				height: 140px;
+				width: 170px;
+				top: 55%;
+				left: 85%;
+			}
+
+			.berryCake-two{
+				height: 140px;
+				width: 160px;
+				top: 20%;
+				left: 16%;
+			}
+
+			.blue-one{
+				height: 86px;
+				width: 100px;
+				top: 10%;
+				left: 41%;
+				rotate: 20deg;
+			}
+
+			.blue-two{
+				height: 85px;
+				width: 100px;
+				top: 1%;
+				left: 81%;
+				rotate: 20deg;
+			}
+
+			.blue-three{
+				height: 85px;
+				width: 100px;
+				top: 32%;
+				left: 3%;
+				rotate: 20deg;
+			}
+
+			.blue-four{
+				height: 55px;
+				width: 60px;
+				top: 70%;
+				left: 80%;
+				rotate: 20deg;
+			}
+
+			.red-one{
+				height: 80px;
+				width: 100px;
+				top: 40%;
+				left: 74%;
+				rotate: 20deg;
+			}
+
+			.red-two{
+				height: 80px;
+				width: 100px;
+				top: 2%;
+				left: 10%;
+				rotate: 20deg;
+			}
+
+			.red-three{
+				height: 80px;
+				width: 100px;
+				top: 7%;
+				left: 50%;
+				rotate: 20deg;
+			}
+
+			.red-four{
+				height: 80px;
+				width: 100px;
+				top: 62%;
+				left: 15%;
+				rotate: 20deg;
+			}
+
+			.slider {
+				height: 95vh;
+				width: 4px;
+				background: rgb(231, 185, 239);
+				box-shadow: 0 50px 20px black;
+				z-index: 3;
+				cursor: ew-resize;
+				position: absolute;
+				top: 0.2%;
+				right: 48%;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<!-- header section -->
+			<header>
+				<!-- logo -->
+				<div class="logo">
+					<img
+						src="logo.png"
+					/>
+				</div>
+				<!-- navigation links -->
+				<nav>
+					<ul>
+						<li><a href="#">Home</a></li>
+						<li><a href="#">Recipes</a></li>
+						<li><a href="#">Products</a></li>
+						<li><a href="#">Inspiration</a></li>
+						<li><a href="#">About</a></li>
+						<li><a href="#">Contact</a></li>
+					</ul>
+				</nav>
+				<!-- navigation icons -->
+				<div class="icons">
+					<i
+						class="fa-solid fa-magnifying-glass"
+						style="color: rgb(0, 0, 0)"
+					></i>
+					<i class="fa-solid fa-circle-user" style="color: rgb(0, 0, 0)"></i>
+				</div>
+			</header>
+
+			<!-- hero section -->
+			<div class="container">
+				<!-- White page section -->
+				<div class="page white">
+					<!-- some falling images -->
+					<div class="images one">
+						<img
+							src="wheatseeds.png"
+							alt="image of wheat seeds"
+							class="wheat_one"
+						/>
+						<img
+							src="wheatseeds.png"
+							alt="image of wheat seeds"
+							class="wheat_two"
+						/>
+						<img
+							src="wheatseeds.png"
+							alt="image of wheat seeds"
+							class="wheat_three"
+						/>
+						
+						<img
+							src="wheatcrop.png"
+							alt="image of wheat"
+							class="wheat"
+						/>
+
+						<img
+							src="wheatcrop.png"
+							alt="image of wheat"
+							class="wheat-crop"
+						/>
+						<img
+							src="wheatcrop.png"
+							alt="image of wheat"
+							class="wheatseed"
+						/>
+						<img
+							src="grainedbread.png"
+							alt="grain bread"
+							class="bread"
+						/>
+					</div>
+					<!-- content -->
+					<div class="content">
+						<p>FFIGE SLACK</p>
+						<h1>
+							Create Exceptional <br />
+							bread with us
+						</h1>
+						<p class="para">
+							For years, we have been creating handmade bakery <br />
+							products with passion. Discover and fall in love with <br />
+							the taste of fresh bread every day.
+						</p>
+						<button type="button">See Products ></button>
+					</div>
+					<!-- main image -->
+					<div class="bigbread">
+						<img
+							src="bread.png"
+							alt="bread image in plate"
+						/>
+					</div>
+				</div>
+
+				<!-- purple page section -->
+				<div class="page purple" id="purplePage">
+					<!-- some more falling image -->
+					<div class="images two">
+						<img src="blueberrycake.png" alt="blue berry cake piece" class="berryCake-one"/>
+						<img src="cherry.png" alt="red cherry" class="red-one"/>
+						<img src="cherry.png" alt="red cherry" class="red-two"/>
+						<img src="cherry.png" alt="red cherry" class="red-three"/>
+						<img src="cherry.png" alt="red cherry" class="red-four"/>
+						<img src="berry.png" alt="blue berry" class="blue-one"/>
+						<img src="berry.png" alt="blue berry" class="blue-two"/>
+						<img src="berry.png" alt="blue berry" class="blue-three"/>
+						<img src="berry.png" alt="blue berry" class="blue-four"/>
+						<img src="blueberrycake.png" alt="blue berry cake piece" class="berryCake-two"/>
+					</div>
+					<!-- content -->
+					<div class="content text">
+						<p>COISMEITICS</p>
+						<h1>
+							Love yourself <br />
+							in sweets
+						</h1>
+						<p class="para">
+							Delightful cakes and desserts prepared with high <br />
+							quality ingredients will make every love <br />
+							moment special.
+						</p>
+						<button type="button">Check Products ></button>
+					</div>
+					<!-- main image of cake -->
+					<div class="bigcake">
+						<img
+							src="cake.png"
+							alt="image of blue berry cake"
+						/>
+					</div>
+				</div>
+
+				<!-- slider line -->
+				<div class="slider" id="divider"></div>
+			</div>
+		</main>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
